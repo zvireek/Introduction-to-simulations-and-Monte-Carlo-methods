@@ -4,8 +4,8 @@ BASELINE = {
     "s0": 100,
     "K": 100,
     "n": 1,
-    "sample_size": 10000,
+    "sample_size": 100000,
     "seeds": 420,
 }
 
-BARRIERS = (105, 110, 120)
+BARRIER = 200
