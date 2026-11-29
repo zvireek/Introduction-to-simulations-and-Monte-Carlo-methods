@@ -1,11 +1,12 @@
 model:
   r: 0.05
-  sigma_sqared: 0.125
-  s0: 100
+  sigma_squared: 0.125
+  S0: 100
+  K: 100
 
 simulation:
   sample_size: 10000
-  seed: 2137
+  seed: 420
 
 experiment:
-  barriers: [110] # C - constant
+  C: [110]
