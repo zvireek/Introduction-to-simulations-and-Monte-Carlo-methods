@@ -2,3 +2,4 @@ sym_I_II_III.pdf
 .venv
 __pycache__/
 *.egg-info/
+report.pdf

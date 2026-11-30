@@ -1,0 +1,31 @@
+---
+title: "Monte Carlo Methods: European and Barrier Call Options"
+author: "Your Name"
+date: today
+format:
+  typst:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+---
+
+## Methodology
+
+We estimate $I_{n,C} = \mathbb{E}[A_{n,C}]$ using the estimators in `src/`.
+
+```{python}
+#| label: tbl-results
+#| tbl-cap: "Comparison of estimators for $n=1$."
+from src.config import BASELINE, BARRIER
+from src.crude_MC import crude_estimator
+import numpy as np
+import pandas as pd
+
+rng = np.random.default_rng(BASELINE["seed"])
+pd.DataFrame([{
+    "Estimator": "Crude Monte Carlo",
+    "Estimate": crude_estimator(BASELINE, BARRIER, rng),
+}])
+```
