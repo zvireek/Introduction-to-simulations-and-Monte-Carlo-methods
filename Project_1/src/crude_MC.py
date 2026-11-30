@@ -2,8 +2,6 @@ from src.config import BASELINE, BARRIER
 from math import sqrt, exp
 import numpy as np
 
-# set up seed
-
 def S(params, B_in, t):
     return params["S0"] * np.exp((params["r"] - params["sigma_squared"] / 2) * t + np.sqrt(params["sigma_squared"]) * B_in)
 
