@@ -15,16 +15,15 @@ def brownian_paths(Zs, n):
 
 def crude_estimator(params, barrier, rng):
     A = [0] * params["sample_size"]
+    ts = np.arange(1, params["n"] + 1) / params["n"]
     for j in range(params["sample_size"]):
 
         Zs = rng.standard_normal(params["n"]) # draw n standard normal random variables
-        sum_Z = 0
 
         B_in = brownian_paths(Zs, params["n"])
-        ts = np.arange(1, params["n"] + 1) / params["n"]
         S_in = S(params, B_in, ts)
 
-        A[j] = exp(-params["r"]) * (np.maximum(S(params, B_in[-1], t = 1) - params["K"], 0))
+        A[j] = exp(-params["r"]) * (np.maximum(S_in[-1] - params["K"], 0))
         for i in range(params["n"]):
             if S_in[i] >= barrier:
                 A[j] = 0
