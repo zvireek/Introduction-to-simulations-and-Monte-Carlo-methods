@@ -4,6 +4,20 @@ from scipy.stats import chi2
 def stock(params, B_in, t):
     return params["S0"] * exp((params["r"] - params["sigma_squared"] / 2) * t + sqrt(params["sigma_squared"]) * B_in)
 
+def crossed_barrier(stock_path, barrier, params):
+    for i in range(params["n"]):
+        if stock_path[i] >= barrier:
+            return True
+    return False
+
+def discounted_payoff(stock_path, params, barrier):
+    if crossed_barrier(stock_path, barrier, params):
+        return 0
+    else:
+        return exp(-params["r"]) * (max(stock_path[-1] - params["K"], 0))
+
+# -------------------------------
+
 def brownian_path(n_time_steps, rng):
     Zs = rng.standard_normal(n_time_steps) # draw n standard normal random variables
     b_path = zeros(n_time_steps)
@@ -24,15 +38,3 @@ def brownian_path_stratified(n_time_steps, n_strata, i_strata, rng):
     Z = sqrt(D_squared) * Xs
     b_path = cumsum(Z) / sqrt(n_time_steps)
     return b_path
-
-def crossed_barrier(stock_path, barrier, params):
-    for i in range(params["n"]):
-        if stock_path[i] >= barrier:
-            return True
-    return False
-
-def discounted_payoff(stock_path, params, barrier):
-    if crossed_barrier(stock_path, barrier, params):
-        return 0
-    else:
-        return exp(-params["r"]) * (max(stock_path[-1] - params["K"], 0))
