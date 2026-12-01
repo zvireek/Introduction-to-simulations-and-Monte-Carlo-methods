@@ -11,3 +11,9 @@ def brownian_path(n_time_steps, rng):
         b_path[i] = b_path[i-1] + Zs[i]
     b_path = 1 / sqrt(n_time_steps) * b_path
     return b_path
+
+def crossed_barrier(stock_path, barrier, params):
+    for i in range(params["n"]):
+        if stock_path[i] >= barrier:
+            return True
+    return False
