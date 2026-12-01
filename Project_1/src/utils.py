@@ -1,4 +1,4 @@
-from numpy import sqrt, zeros, exp, sum
+from numpy import sqrt, zeros, exp, sum, cumsum
 from scipy.stats import chi2
 
 def stock(params, B_in, t):
@@ -22,7 +22,7 @@ def brownian_path_stratified(n_time_steps, n_strata, i_strata, rng):
     U = rng.uniform()
     D_squared = chi2.ppf((i_strata+U) / n_strata, df=n_time_steps) # random distance from origin
     Z = sqrt(D_squared) * Xs
-    b_path = 1 / sqrt(n_time_steps) * Z
+    b_path = cumsum(Z) / sqrt(n_time_steps)
     return b_path
 
 def crossed_barrier(stock_path, barrier, params):
