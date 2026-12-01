@@ -3,3 +3,4 @@ sym_I_II_III.pdf
 __pycache__/
 *.egg-info/
 report.pdf
+.quarto
