@@ -45,7 +45,5 @@ def brownian_path_antithetic(rng):
     """
     Returns a pair of two antithetic brownian paths for n = 1.
     """
-    Z1, Z2 = rng.standard_normal(), rng.standard_normal()
-    
-
-    return (0, 0)
+    Z1 = rng.standard_normal()
+    return (Z1, -Z1)
