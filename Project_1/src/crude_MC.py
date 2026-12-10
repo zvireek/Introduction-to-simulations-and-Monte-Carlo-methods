@@ -4,7 +4,7 @@ from math import sqrt, exp
 import numpy as np
 
 def crude_estimator(params, barrier, rng):
-    dsc_payoffs = [0] * params["sample_size"]
+    dsc_payoffs = np.zeros(params["sample_size"])
     ts = np.arange(1, params["n"] + 1) / params["n"]
 
     for j in range(params["sample_size"]):

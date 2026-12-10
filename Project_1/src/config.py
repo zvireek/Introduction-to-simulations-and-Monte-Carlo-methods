@@ -12,7 +12,7 @@ BASELINE = {
     "sample_size": 10000,
 
     # --- Stratified estimator
-    "n_strata": 10
+    "n_strata": 20
 }
 
 BARRIER = 150

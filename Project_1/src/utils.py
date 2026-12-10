@@ -29,6 +29,7 @@ def brownian_path(n_time_steps, rng):
     b_path = 1 / sqrt(n_time_steps) * b_path
     return b_path
 
+
 def brownian_path_stratified(n_time_steps, n_strata, i_strata, rng):
     Zs = rng.standard_normal(n_time_steps)
     Zs_len = sqrt(sum(Zs**2))
@@ -38,3 +39,13 @@ def brownian_path_stratified(n_time_steps, n_strata, i_strata, rng):
     Z = sqrt(D_squared) * Xs
     b_path = cumsum(Z) / sqrt(n_time_steps)
     return b_path
+
+
+def brownian_path_antithetic(rng):
+    """
+    Returns a pair of two antithetic brownian paths for n = 1.
+    """
+    Z1, Z2 = rng.standard_normal(), rng.standard_normal()
+    
+
+    return (0, 0)
