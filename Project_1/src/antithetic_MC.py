@@ -19,6 +19,6 @@ def antithetic_estimator(params, barrier, rng):
     return 1 / params["sample_size"] * sum(dsc_payoffs)
 
 
-if __name__ == "___main___":
+if __name__ == "__main__":
     rng = np.random.default_rng(BASELINE["seed"])
-    antithetic_estimator(BASELINE, BARRIER, rng)
+    print(antithetic_estimator(BASELINE, BARRIER, rng))
