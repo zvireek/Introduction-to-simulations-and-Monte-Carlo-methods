@@ -1,7 +1,7 @@
 ---
 title: "Monte Carlo Methods: European and Barrier Call Options"
-author: "Your Name"
-date: today
+author: "Jan Żurek"
+date: "2026-01-18"
 format:
   typst:
     toc: true
@@ -11,21 +11,41 @@ execute:
   warning: false
 ---
 
-## Methodology
+# Introduction
 
-We estimate $I_{n,C} = \mathbb{E}[A_{n,C}]$ using the estimators in `src/`.
+ładna historia o czekoladzie i Monte Carlo.
 
-```{python}
-#| label: tbl-results
-#| tbl-cap: "Comparison of estimators for $n=1$."
-from src.config import BASELINE, BARRIER
-from src.crude_MC import crude_estimator
-import numpy as np
-import pandas as pd
+# European Call Option
 
-rng = np.random.default_rng(BASELINE["seed"])
-pd.DataFrame([{
-    "Estimator": "Crude Monte Carlo",
-    "Estimate": crude_estimator(BASELINE, BARRIER, rng),
-}])
-```
+Here i describe what european call option is.
+
+# Barrier Call Option
+
+Here i describe what barrier call option is.
+
+# Estimators
+
+Here i describe that i will be simulating option prices in 4 ways.
+
+## Crude Monte Carlo
+
+What is is, how it works, results it gets.
+
+## Stratified Monte Carlo
+
+What is is, how it works, results it gets.
+
+## Antithetic
+
+What is is, how it works, results it gets.
+
+## Control variate
+
+What is is, how it works, results it gets.
+
+## Estimators summary
+
+# Parameter Sensitivity Analysis
+
+Here i compare how different estimators are sensitive to changing parameter values.
+
