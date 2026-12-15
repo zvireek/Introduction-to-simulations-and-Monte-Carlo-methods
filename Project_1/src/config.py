@@ -9,7 +9,7 @@ BASELINE = {
 
     # --- Parameters
     "n": 1,
-    "sample_size": 10000,
+    "sample_size": 1000,
 
     # --- Stratified estimator
     "n_strata": 20

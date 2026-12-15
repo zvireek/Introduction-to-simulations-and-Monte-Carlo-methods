@@ -1,6 +1,7 @@
 from src.config import BASELINE, BARRIER
 from src.utils import brownian_path_stratified, stock, discounted_payoff
 import numpy as np
+from tqdm import tqdm
 
 def _evaluate_strata(params, barrier, samples_per_stratum, rng):
     m = len(samples_per_stratum)
@@ -10,12 +11,12 @@ def _evaluate_strata(params, barrier, samples_per_stratum, rng):
 
     ts = np.arange(1, params["n"] + 1) / params["n"]
 
-    for i, n_i in enumerate(samples_per_stratum):
+    for i, n_i in tqdm(enumerate(samples_per_stratum), total=m, desc="Evaluating strata"):
         dsc_payoffs = np.zeros(n_i)
         for j in range(n_i):
-            b_path = brownian_path_stratified(params["n"], m, i, rng])
+            b_path = brownian_path_stratified(params["n"], m, i, rng)
             stock_path = stock(params, b_path, ts)
-            dsc_payoffs[i] = discounted_payoff(stock_path, params, barrier)
+            dsc_payoffs[j] = discounted_payoff(stock_path, params, barrier)
 
         stratum_means[i] = np.mean(dsc_payoffs)
         stratum_variances[i] = np.var(dsc_payoffs, ddof=1)
@@ -29,13 +30,25 @@ def _evaluate_strata(params, barrier, samples_per_stratum, rng):
 def proportional_stratified_estimator(params, barrier, rng):
     m = params["n_strata"]
     samples_per_stratum = np.full(m, params["sample_size"] // m)
-    estimator, estimator_variance, confidence_interval_95, _ = _evaluate_strata(
+    est, var, ci_95, _ = _evaluate_strata(
         params, barrier, samples_per_stratum, rng
     )
-    return estimator, estimator_variance, confidence_interval_95
+    return est, var, ci_95
 
-def optimal_stratified_estimator():
-    pass
+def optimal_stratified_estimator(params, barrier, rng):
+    m = params["n_strata"]
+    pilot_size = int(0.1 * params["sample_size"])
+    samples_per_stratum_pilot = np.full(m, pilot_size // m)
+    _, _, _, pilot_variances = _evaluate_strata(
+        params, barrier, samples_per_stratum_pilot, rng
+    )
+    pilot_stds = np.sqrt(pilot_variances)
+
+    proportional_to_stds = 0.9 * params["sample_size"] * pilot_stds
+    samples_per_stratum = [int(max(2, count)) for count in proportional_to_stds]
+    est, var, ci_95, _ = _evaluate_strata(params, barrier, samples_per_stratum, rng)
+
+    return est, var, ci_95
 
 def stratified_estimator(is_optimal, params, barrier, rng):
     if is_optimal:
@@ -49,3 +62,5 @@ def stratified_estimator(is_optimal, params, barrier, rng):
 if __name__ == "__main__":
     rng = np.random.default_rng(BASELINE["seed"])
     print(stratified_estimator(False, BASELINE, BARRIER, rng))
+    print(stratified_estimator(True, BASELINE, BARRIER, rng))
+
