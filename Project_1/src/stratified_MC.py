@@ -38,14 +38,20 @@ def proportional_stratified_estimator(params, barrier, rng):
 def optimal_stratified_estimator(params, barrier, rng):
     m = params["n_strata"]
     pilot_size = int(0.1 * params["sample_size"])
-    samples_per_stratum_pilot = np.full(m, pilot_size // m)
+    samples_per_stratum_pilot = np.full(m, max(2, pilot_size // m))
     _, _, _, pilot_variances = _evaluate_strata(
         params, barrier, samples_per_stratum_pilot, rng
     )
     pilot_stds = np.sqrt(pilot_variances)
 
-    proportional_to_stds = 0.9 * params["sample_size"] * pilot_stds
-    samples_per_stratum = [int(max(2, count)) for count in proportional_to_stds]
+    main_budget = params["sample_size"] - np.sum(samples_per_stratum_pilot)
+    counts = np.full(m, 2)
+    remaining = main_budget - 2 * m
+
+    proportional_to_stds = np.floor(remaining * pilot_stds / np.sum(pilot_stds))
+    leftover = int(remaining - np.sum(proportional_to_stds))
+    proportional_to_stds[np.argmax(pilot_variances)] += leftover
+    samples_per_stratum = counts + proportional_to_stds.astype(int)
     est, var, ci_95, _ = _evaluate_strata(params, barrier, samples_per_stratum, rng)
 
     return est, var, ci_95
