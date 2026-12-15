@@ -12,6 +12,7 @@ def crude_estimator(params, barrier, rng):
         stock_path = stock(params, b_path, ts)
         dsc_payoffs[j] = discounted_payoff(stock_path, params, barrier)
 
+    # AI-assisted: estimator variance and 95% confidence interval
     estimator = np.mean(dsc_payoffs)
     estimator_variance = np.var(dsc_payoffs, ddof=1) / params["sample_size"]
     half_width = 1.96 * np.sqrt(estimator_variance)

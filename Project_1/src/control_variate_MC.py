@@ -1,6 +1,7 @@
+import numpy as np
+from tqdm import tqdm
 from src.config import BASELINE, BARRIER
 from src.utils import stock, discounted_payoff
-import numpy as np
 
 # This file was implemented by AI based on other estimators implemented by me.
 
@@ -10,7 +11,7 @@ def _simulate_cv_pairs(params, barrier, size, rng):
     xs = rng.standard_normal(size)
     ys = np.zeros(size)
 
-    for j in range(size):
+    for j in tqdm(range(size)):
         stock_path = stock(params, np.array([xs[j]]), ts)
         ys[j] = discounted_payoff(stock_path, params, barrier)
 
