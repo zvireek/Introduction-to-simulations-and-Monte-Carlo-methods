@@ -39,11 +39,11 @@ def optimal_stratified_estimator():
 
 def stratified_estimator(is_optimal, params, barrier, rng):
     if is_optimal:
-        mu, s, cf_95 = optimal_stratified_estimator(params, barrier, rng)
+        mu, s, ci_95 = optimal_stratified_estimator(params, barrier, rng)
     else:
-        mu, s, cf_95 = proportional_stratified_estimator(params, barrier, rng)
+        mu, s, ci_95 = proportional_stratified_estimator(params, barrier, rng)
 
-    return mu, s, cf_95
+    return mu, s, ci_95
 
 
 if __name__ == "__main__":
