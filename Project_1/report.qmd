@@ -35,11 +35,11 @@ This type of contract is called a Call Option. There are two kinds of Call Optio
 
 # European Call Option
 
-Here i describe what european call option is.
+The first type of contract covers the following scenario: a year has passed; Reginald has run out of cocoa supplies and needs to buy new ones for the upcoming year. If the final cocoa price is above 100, he pays 100 coins per kg and gets the rest of the money from Millicent (so basically his cost is 100 coins per kg + the cost of the Call Option). If it is below, he just buys the cocoa at market prices.
 
 # Barrier Call Option
 
-Here i describe what barrier call option is.
+The second type of contract is as follows. Reginald knows that cocoa prices are usually around 100 coins per kg, so he thinks: "Well, why should I pay for all unlikely scenarios when the cocoa price rises super duper high? Let's tell Millicent that if the cocoa price rises above level C (for example, 140) at any point during the year, I lose my contract."
 
 # Estimators
 
