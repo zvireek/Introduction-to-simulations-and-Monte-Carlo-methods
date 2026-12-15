@@ -13,7 +13,26 @@ execute:
 
 # Introduction
 
-ładna historia o czekoladzie i Monte Carlo.
+Let's imagine a town called Chockingtion where a local confectioner named Reginald Fudgeworth mastered the art of handling cocoa and produces the best chocolates, brownies, chocolate chip cookies and... well anything that has chocolate in it. After gathering some money he decides to go big-scale and set up the first factory in Chockingtion. He does exactly as he had decided.
+
+While buying a huge supply of cocoa, he thoughts: "well, cocoa costs 100 coins per pound right now, but if its price rises too much, my factory might have a problem to be profitable. Maybe there is some way, to predict the price of cocoa, so i know how to price my sweets and what profit to expect?".
+
+Fortunately there is a bank in town run by an experienced Millicent Mint that has been solving money problems of Chockington habitants for decades now. Our Reginald visits the bank and ask for advice on how to be prepared fora risk of sudden rise of cocoa prices. Millicent knows (and learned) that predicting market is impossible (he had been losing money of it's clients trying to invest in some shady upcoming "stock market pearls" in the past), but remembers from his old university days something called European Call Option and Barrier Call Option.
+
+Millicent offers Reginald a deal. If the cooca price will drop next year, than chocolate owner will just buy it by the market prices. But if it will rise above, than the banker will pay for anything over 100 coins per kg. This solution of course has a price so it is affordable for both Millicent and Reginald.
+
+Reginald pays for certainty of price. He pays some little money now, to have right to buy cocoa next year for a fixed price of 100 coins per kg (unless the price drops).
+Millicent ears money if the cocoa price drops (or rises but just a little bit), because he gets paid for this type of "insurance".
+
+The banker is a bit old and doesn't remember how to price these contracts, but has us - his young graduate just after mathematical studies and asks us to price this contract so it is affordable. We'll be covering that in next chapters.
+
+**Summary**
+
+This type of contract is called a Call Option. There are two kinds of Call Option that I'll be covering in this report.
+
+1. European Call Option
+2. Barrier Call Option
+
 
 # European Call Option
 
