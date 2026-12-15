@@ -1,6 +1,7 @@
+import numpy as np
+from tqdm import tqdm
 from src.config import BASELINE, BARRIER
 from src.utils import brownian_path_antithetic, stock, discounted_payoff
-import numpy as np
 
 def antithetic_estimator(params, barrier, rng):
     if params["n"] != 1:
@@ -12,7 +13,7 @@ def antithetic_estimator(params, barrier, rng):
     dsc_payoffs = np.zeros(params["sample_size"])
     ts = np.array([1]) # for antithetic estimator, we only have one time step
 
-    for j in range(0, params["sample_size"], 2):
+    for j in tqdm(range(0, params["sample_size"], 2)):
         b_paths_pair = brownian_path_antithetic(rng)
 
         stock_path1 = stock(estimator_params, b_paths_pair[0], ts)
