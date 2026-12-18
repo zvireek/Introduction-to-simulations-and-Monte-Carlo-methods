@@ -310,7 +310,12 @@ render_estimator_table("control_variate_mc.csv")
 
 ![Estimator comparison for $n = 20$ for Crude and Stratified Monte Carlo across all barrier levels, showing point estimates and 95% confidence intervals (with the exact Black-Scholes value for $C = \infty$).](figures/estimators_comparison_n20.png){#fig-comparison-n20}
 
+**Key observations:**
 
+- **Agreement with exact values ($n = 1$):** All estimators closely match the exact analytical values (including the Black-Scholes European call price $\approx 16.26$ for $C = \infty$ and exact $I_{1,C}$ for finite $C$), confirming unbiasedness and implementation correctness.
+- **European vs. Barrier Call options:** Introducing an upper knock-out barrier substantially lowers the option price — from $\approx 16.26$ ($C = \infty$) down to $\approx 5.33$, $3.46$, and $1.75$ for $C = 140, 130, 120$ at $n = 1$, and even further to $\approx 3.21$, $1.65$, and $0.58$ at $n = 20$ — because paths that would otherwise yield the largest payoffs are knocked out to zero.
+- **Control Variate ($X = B(1)$):** Achieves the lowest variance for the **European Call** ($C = \infty$, reducing variance by $\approx 2.7\times$ relative to Crude MC), since the European payoff is monotone in $B(1)$ and strongly correlated with it. For tight barriers ($C = 120, 130, 140$), knocking out large positive $B(1)$ values destroys that linear correlation, leaving Control Variate essentially on par with Crude MC (and slightly worse at $C = 120$ due to the 10% pilot budget).
+- **Stratified Monte Carlo ($n = 1$ vs. $n = 20$):** At $n = 1$, **Optimal (Neyman) allocation** is the clear winner for barrier options (cutting variance by $\approx 4.3\times$ at $C = 120$ and $\approx 2.7\times$ at $C = 140$ versus Crude MC), because it concentrates samples in the narrow band of radii where payoffs are non-zero and variable. At $n = 20$, spherical-shell stratification suffers from the curse of dimensionality: the shell radius $D = \lVert\mathbf{Z}\rVert$ in $\mathbb{R}^{20}$ barely separates knock-out outcomes, so Proportional stratification matches Crude MC while Optimal stratification is slightly worse because 10% of $R$ is spent on the pilot run.
 
 # Parameter Sensitivity Analysis
 
@@ -331,3 +336,17 @@ Starting from the baseline configuration in @tbl-baseline ($R =$ 1 000 000, hold
 
 ![Estimator precision sensitivity (variance) across sample size $R$ (log-log with $\mathcal{O}(R^{-1})$ reference), barrier level $C$ ($n = 1$), monitoring steps $n$ ($C = 140$), and number of strata $m$ ($C = 140$ for $n = 1$ and $n = 20$).](figures/sensitivity_precision.png){#fig-sensitivity-precision}
 
+**Key takeaways:**
+
+- **Barrier level $C$:** As $C$ increases from $120$ to $200$ and toward $\infty$, the barrier option price rises monotonically toward the European call asymptote ($\approx 16.26$). For every finite $C$, $I_{20,C} < I_{1,C}$ because monitoring the barrier 20 times catches mid-year excursions above $C$ that survive a terminal-only check ($n = 1$). Estimator variance also grows with $C$, since larger $C$ allows larger positive payoffs before knock-out.
+- **Monitoring frequency $n$:** At $C = 140$, increasing $n$ from $1$ to $252$ steadily lowers the option price from $\approx 5.33$ down to $\approx 2.55$, approaching the continuous-time up-and-out barrier price. Variance decreases with $n$ as more paths are knocked out to zero, while Optimal stratification sits slightly above Crude and Proportional for $n \ge 4$ due to its 10% pilot cost.
+- **Sample size $R$:** All estimators follow the theoretical $\mathcal{O}(R^{-1})$ variance decay on the log-log plot (parallel to the reference slope), with vertical offsets reflecting each method's constant variance-reduction factor.
+- **Number of strata $m$:** At $n = 1$, increasing $m$ (especially from $5$ to $10$ and $20$) noticeably lowers variance with diminishing returns past $m = 20$, justifying our baseline choice $m = 20$. At $n = 20$, variance remains essentially flat across $m \in \{5, 10, 20, 50\}$, confirming that finer radial stratification cannot overcome the higher path dimension.
+
+# Happy Ending
+
+We have successfully priced both European and Barrier Call Options and can hand the report to Millicent - whether Reginald prefers full upside protection for roughly 16.26 coins per kg or a cheaper barrier option (such as around 3.21 coins per kg for $C = 140$ checked $n = 20$ times a year). Reginald, seeing all of these numbers and charts, got a headache and happily paid Millicent the money they agreed on. Everyone lived happily ever after.
+
+THE END :))
+
+![Happy end!](figures/transaction.jpeg)
