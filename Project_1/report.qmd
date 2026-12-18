@@ -135,7 +135,19 @@ where $B(t)$ is a standard Brownian motion evaluated at the discrete time points
 
 # Estimators and results
 
-We'll use 4 different estimators to estimate stock prices. 
+We'll use 4 different estimators to estimate option prices. Unless stated otherwise, all main results and figures in this section use the baseline simulation configuration summarized in @tbl-baseline.
+
+| Parameter | Symbol | Baseline Value | Description |
+| :--- | :---: | :---: | :--- |
+| Sample size | $R$ | `10 000` *(draft)* | Number of simulated Monte Carlo paths |
+| Time steps | $n$ | `20` (or `1`) | Number of discrete barrier check points |
+| Barrier levels | $C$ | `120`, `130`, `140`, $\infty$ | European ($C = \infty$) and barrier levels |
+| Number of strata | $m$ | `20` | Strata used in Stratified Monte Carlo |
+| Random seed | `seed` | `420` | Fixed RNG seed for reproducibility |
+
+: Baseline simulation parameters used across the main experiments (fixed model constants: $S(0) = 100$, $K = 100$, $r = 0.05$, $\sigma^2 = 0.125$). {#tbl-baseline}
+
+*Note: Antithetic and Control Variate estimators are evaluated for $n = 1$, and compared against the exact Black-Scholes value for $C = \infty$.*
 
 ## Crude Monte Carlo
 
@@ -157,5 +169,14 @@ What is is, how it works, results it gets.
 
 # Parameter Sensitivity Analysis
 
-Here i compare how different estimators are sensitive to changing parameter values.
+Starting from the baseline configuration in @tbl-baseline, we vary one simulation parameter at a time while keeping the others fixed to evaluate how sensitive each estimator is to parameter choices (@tbl-sensitivity).
+
+| Parameter | Symbol | Tested Values |
+| :--- | :---: | :--- |
+| Sample size | $R$ | `TBD` *(e.g., 1,000; 10,000; 100,000)* |
+| Time steps | $n$ | `TBD` *(e.g., 1; 12; 52; 252)* |
+| Barrier level | $C$ | `TBD` *(e.g., 120; 140; 150; 180; $\infty$)* |
+| Number of strata | $m$ | `TBD` *(e.g., 5; 10; 20; 50)* |
+
+: Parameter ranges explored in the sensitivity analysis. {#tbl-sensitivity}
 
