@@ -149,21 +149,46 @@ We'll use 4 different estimators to estimate option prices. Unless stated otherw
 
 *Note: Antithetic and Control Variate estimators are evaluated for $n = 1$, and compared against the exact Black-Scholes value for $C = \infty$.*
 
+For every estimator below, we estimate $I_{n,C} = \mathbb{E}[A_{n,C}]$ using a total budget of $R$ simulated paths and compute the 95% confidence interval as $\text{CI}_{95\%} = \hat{I} \pm 1.96\sqrt{\widehat{\text{Var}}(\hat{I})}$.
+
 ## Crude Monte Carlo
 
-The simplest of them all - Crude Monte Carlo.
+The simplest of them all — draw $R$ i.i.d. Brownian paths $B^{(1)}, \dots, B^{(R)}$ on $t_i = i/n$ ($i = 1, \dots, n$) via $B(t_i) = \frac{1}{\sqrt{n}}\sum_{k=1}^{i} Z_k$ with i.i.d. $Z_k \sim \mathcal{N}(0,1)$, and evaluate payoffs $Y_j = A_{n,C}(B^{(j)})$:
+
+$$\hat{I}_{\text{CMC}} = \frac{1}{R}\sum_{j=1}^{R} Y_j, \qquad \widehat{\text{Var}}(\hat{I}_{\text{CMC}}) = \frac{S_Y^2}{R}$$
+
+where $S_Y^2 = \frac{1}{R-1}\sum_{j=1}^{R}(Y_j - \hat{I}_{\text{CMC}})^2$.
 
 ## Stratified Monte Carlo
 
-What is is, how it works, results it gets.
+Partition $\mathbb{R}^n$ into $m$ equiprobable concentric spherical shells $A^1, \dots, A^m$ ($p_i = 1/m$). To sample from stratum $i$, draw a uniform unit direction $\mathbf{X} = \boldsymbol{\xi}/\lVert\boldsymbol{\xi}\rVert$ with $\boldsymbol{\xi} \sim \mathcal{N}(\mathbf{0}, \mathbf{I}_n)$ and a stratified radius $D = \sqrt{F_{\chi_n^2}^{-1}\left(\frac{i-1+U}{m}\right)}$ with $U \sim \mathcal{U}(0,1)$, then map to a Brownian path via the Cholesky factor $\mathbf{B}^i = \mathbf{A}(D\mathbf{X})$.
+
+Drawing $n_i$ paths in stratum $i$ ($\sum_{i=1}^m n_i = R$) with stratum sample mean $\bar{Y}_i$ and variance $S_i^2$:
+
+$$\hat{I}_{\text{strat}} = \frac{1}{m}\sum_{i=1}^{m} \bar{Y}_i, \qquad \widehat{\text{Var}}(\hat{I}_{\text{strat}}) = \frac{1}{m^2}\sum_{i=1}^{m} \frac{S_i^2}{n_i}$$
+
+- **Proportional allocation:** equal split across equiprobable strata, $n_i = R / m$.
+- **Optimal (Neyman) allocation:** estimate stratum standard deviations $\hat{\sigma}_i$ from an initial pilot run (10% of $R$), then allocate the remaining budget proportionally to $\hat{\sigma}_i$ (with $n_i \ge 2$): $n_i \propto \hat{\sigma}_i$.
 
 ## Antithetic
 
-What is is, how it works, results it gets.
+For $n = 1$, draw $R/2$ i.i.d. variables $Z_k \sim \mathcal{N}(0,1)$ and pair each with $-Z_k$, forming negatively correlated payoff pairs $Y_k^+ = A_{1,C}(Z_k)$, $Y_k^- = A_{1,C}(-Z_k)$ and pair averages $\bar{Y}_k = \frac{1}{2}(Y_k^+ + Y_k^-)$:
+
+$$\hat{I}_{\text{anti}} = \frac{2}{R}\sum_{k=1}^{R/2} \bar{Y}_k, \qquad \widehat{\text{Var}}(\hat{I}_{\text{anti}}) = \frac{S_{\bar{Y}}^2}{R/2}$$
+
+where $S_{\bar{Y}}^2$ is the sample variance of the $R/2$ i.i.d. pair means $\bar{Y}_k$. Variance is reduced whenever $\text{Cov}(Y_k^+, Y_k^-) < 0$.
 
 ## Control variate
 
-What is is, how it works, results it gets.
+For $n = 1$, use $X = B(1) \sim \mathcal{N}(0,1)$ (with known mean $\mathbb{E}[X] = 0$) as a control variate correlated with $Y = A_{1,C}(B(1))$. Estimate the optimal weight on an independent pilot sample (10% of $R$ to preserve unbiasedness):
+
+$$\hat{c} = \frac{\widehat{\text{Cov}}(Y, X)}{\widehat{\text{Var}}(X)}$$
+
+On the remaining $R_{\text{main}}$ i.i.d. draws $(X_j, Y_j)$, form the adjusted payoffs $Y_j^{\text{CV}} = Y_j - \hat{c} X_j$:
+
+$$\hat{I}_{\text{CV}} = \frac{1}{R_{\text{main}}}\sum_{j=1}^{R_{\text{main}}} Y_j^{\text{CV}}, \qquad \widehat{\text{Var}}(\hat{I}_{\text{CV}}) = \frac{S_{Y^{\text{CV}}}^2}{R_{\text{main}}}$$
+
+Variance is reduced by a factor of roughly $1 - \rho_{X,Y}^2$.
 
 ## Estimators summary
 
