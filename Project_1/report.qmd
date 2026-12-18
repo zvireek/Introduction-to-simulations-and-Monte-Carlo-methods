@@ -24,14 +24,14 @@ Let's imagine a town called Chockington, where a local confectioner named Regina
 
 While buying a huge supply of cocoa, he thinks: "Well, cocoa costs 100 coins per kg right now, but if its price rises too much, my factory might have a problem being profitable. Maybe there is some way to predict the price of cocoa, so I know how to price my sweets and what profit to expect?"
 
-Fortunately, there is a bank in town run by an experienced Millicent Mint that has been solving the money problems of Chockington inhabitants for decades now. Our Reginald visits the bank and asks for advice on how to be prepared for the risk of a sudden rise in cocoa prices. Millicent knows (and learned) that predicting the market is impossible (he had been losing his clients' money trying to invest in some shady upcoming "stock market pearls" in the past), but remembers from his old university days something called a European Call Option and a Barrier Call Option.
+Fortunately, there is a bank in town run by an experienced Millicent Mint that has been solving the money problems of Chockington inhabitants for decades now. Our Reginald visits the bank and asks for advice on how to be prepared for the risk of a sudden rise in cocoa prices. Millicent knows (and learned) that predicting the market is impossible (she had been losing her clients' money trying to invest in some shady upcoming "stock market pearls" in the past), but remembers from her old university days something called a European Call Option and a Barrier Call Option.
 
 Millicent offers Reginald a deal. If the cocoa price drops next year, then the chocolate factory owner will just buy it at market prices. But if it rises above, then the banker will pay for anything over 100 coins per kg. This solution, of course, has a price so it is affordable for both Millicent and Reginald.
 
 Reginald pays for certainty of price. He pays a little money now to have the right to buy cocoa next year for a fixed price of 100 coins per kg (unless the price drops).
-Millicent earns money if the cocoa price drops (or rises, but just a little bit), because he gets paid for this type of "insurance".
+Millicent earns money if the cocoa price drops (or rises, but just a little bit), because she gets paid for this type of "insurance".
 
-The banker is a bit old and doesn't remember how to price these contracts, but has us — his young graduate just after mathematical studies — and asks us to price this contract so it is affordable.
+The banker is a bit old and doesn't remember how to price these contracts, but has us — her young graduate just after mathematical studies — and asks us to price this contract so it is affordable.
 
 ![Millicent Mint](figures/millicent.jpeg)
 
@@ -73,7 +73,7 @@ What we want is:
 
 - if $S(1) > K$, Reginald gets the difference from the banker
 
-- if $S(1) \le K$, Reginald buys cocoa at market prices, and Millicent earns the money Reginald paid him upfront for the contract
+- if $S(1) \le K$, Reginald buys cocoa at market prices, and Millicent earns the money Reginald paid her upfront for the contract
 
 The formula for this is:
 
