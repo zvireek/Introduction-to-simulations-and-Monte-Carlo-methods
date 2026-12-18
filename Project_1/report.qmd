@@ -297,7 +297,15 @@ Variance is reduced by a factor of roughly $1 - \rho_{X,Y}^2$. The baseline esti
 render_estimator_table("control_variate_mc.csv")
 ```
 
-## Estimators summary
+## Estimators comparison
+
+@fig-comparison-n1 compares all four estimators (including both proportional and optimal stratification) at $n = 1$ against the exact analytical prices across all barrier levels, while @fig-comparison-n20 compares Crude and Stratified Monte Carlo at $n = 20$.
+
+![Estimator comparison for $n = 1$ across all four estimators and all barrier levels, showing point estimates and 95% confidence intervals against the exact analytical values.](figures/estimators_comparison_n1.png){#fig-comparison-n1}
+
+![Estimator comparison for $n = 20$ for Crude and Stratified Monte Carlo across all barrier levels, showing point estimates and 95% confidence intervals (with the exact Black-Scholes value for $C = \infty$).](figures/estimators_comparison_n20.png){#fig-comparison-n20}
+
+
 
 # Parameter Sensitivity Analysis
 
