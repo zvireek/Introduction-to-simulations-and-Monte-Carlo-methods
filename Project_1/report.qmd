@@ -5,6 +5,7 @@ date: "2026-01-18"
 format:
   typst:
     toc: true
+    toc-depth: 2
     number-sections: true
 execute:
   echo: false
@@ -36,7 +37,7 @@ $S(t)$ - stock (cocoa) price at time $t$
 
 $K$ - strike price, price of the product that we'll buy next year (in this report it is equal to $S(0)$)
 
-### égalité, fraternité
+### égalité, fraternité {.unnumbered}
 
 Imagine that somehow we know the cocoa price will rise and will be equal to $S(1) = 120$. Then Millicent can say: "Give me 20 coins now, and I will give them back to you next year." Same thing the other way around. If the price is $S(1) = 80$, Millicent can say: "I'll give you 20 coins now, and you give them back to me next year."
 
@@ -48,35 +49,35 @@ Note that we cannot know the value of $S(1)$ at the moment when the contract is 
 
 $$I_{1} = \mathbb{E}[A_{1}] = \mathbb{E}[S(1) - K]$$
 
-### wait but inflation
+### wait, what about the interest rate? {.unnumbered}
 
-We, of course, know that the value of money is not stable. It drops over time. That's what we call inflation. We'll use the parameter $r$ to denote the inflation rate, and assume its value is constant over a year and equals $r = 0.05$ (this means, of course, that the value of money drops exponentially like $e^{-r}$). Now we can add this term to the equation. Keep in mind we want to calculate the expected value of function $A$, but I'll use $A$ instead of $I$ for clarity of notation.
+We, of course, know that 1 coin today is worth more than 1 coin next year. Since Millicent runs a bank, money received today can be invested at a risk-free interest rate $r$ (similarly to how inflation makes future money worth less in today's terms). We'll use the parameter $r$ to denote this risk-free interest rate, and assume its value is constant over a year and equals $r = 0.05$ (which means the present value of future money is discounted exponentially by $e^{-r}$). Now we can add this term to the equation. Keep in mind we want to calculate the expected value of function $A$, but I'll use $A$ instead of $I$ for clarity of notation:
 
 $$A_{2} = e^{-r}(S(1) - K)$$
 
-Now the payoff that Reginald gets is corrected by inflation.
+Now the payoff that Reginald gets is discounted to today's money.
 
-### nonsense
+### nonsense {.unnumbered}
 
 This contract is now even. On average (because we included the expected value), no one loses, no one wins. That, of course, is no good for Reginald, because he wanted to be protected against a big rise in price, and now he just pays the difference in price now instead of next year. Also, if the price of cocoa drops, he has to pay the difference to the banker.
 
 What we want is:
 
-- if $S(1) > S(0)$, Reginald gets the money from the banker
+- if $S(1) > K$, Reginald gets the difference from the banker
 
-- if $S(1) < S(0)$, Reginald buys cocoa at market prices, and Millicent earns the money Reginald paid him for the other scenario
+- if $S(1) \le K$, Reginald buys cocoa at market prices, and Millicent earns the money Reginald paid him upfront for the contract
 
 The formula for this is:
 
-$$A_{3} = \max\{e^{-r}(S(1) - K), 0\}$$
+$$A_{3} = e^{-r}\max\{S(1) - K, 0\} = e^{-r}(S(1) - K)_+$$
 
-That means if the price rises, Reginald gets this difference; if the price drops, he gets nothing (and doesn't pay anything).
+That means if the price rises above $K$, Reginald gets this discounted difference; if the price drops (or stays at $K$), he gets nothing (and doesn't pay anything).
 
-### conclusion
+### conclusion {.unnumbered}
 
-Now we can come back to the expected value. Because we don't know $S(1)$, we'll be estimating the payoff.
+Now we can come back to the expected value. Because we don't know $S(1)$, we'll be estimating the expected payoff.
 
-Because of that, the price of such a contract is equal to this expected payoff (that means we assume the bank doesn't want any money for its service).
+Because of that, the price of such a contract is equal to this expected discounted payoff (that means we assume the bank doesn't want any extra margin for its service).
 
 Now we finally have what we want to estimate. We'll be estimating:
 
@@ -84,7 +85,7 @@ $$I = \mathbb{E}[A]$$
 
 where
 
-$$A = \max\{e^{-r}(S(1) - K), 0\}$$
+$$A = e^{-r}\max\{S(1) - K, 0\}$$
 
 **Summary**
 
@@ -95,15 +96,42 @@ This type of contract is called a Call Option. There are two kinds of Call Optio
 
 # European Call Option
 
-The first type of contract covers the following scenario: a year has passed; Reginald has run out of cocoa supplies and needs to buy new ones for the upcoming year. If the final cocoa price is above 100, he pays 100 coins per kg and gets the rest of the money from Millicent (so basically his cost is 100 coins per kg + the cost of the Call Option). If it is below, he just buys the cocoa at market prices.
+The first type of contract covers the following scenario: a year has passed; Reginald has run out of cocoa supplies and needs to buy new ones for the upcoming year. If the final cocoa price is above $K = 100$ (such as scenarios 2 and 3 in the figure below), he pays 100 coins per kg and gets the rest of the money from Millicent (so basically his cost is 100 coins per kg + the cost of the Call Option). If it is at or below 100 (like scenario 1), he just buys the cocoa at market prices.
+
+This corresponds directly to the formula derived in the introduction (with no upper barrier, i.e., $C = \infty$):
+
+$$A = e^{-r}(S(1) - K)_+, \qquad I = \mathbb{E}[A]$$
 
 # Barrier Call Option
 
 The second type of contract is as follows. Reginald knows that cocoa prices are usually around 100 coins per kg, so he thinks: "Well, why should I pay for all unlikely scenarios when the cocoa price rises super duper high? Let's tell Millicent that if the cocoa price rises above level $C$ (for example, 140) at any point during the year, I lose my contract."
 
-In that case, it is called a Barrier Call Option. If Reginald had bought a Barrier Call Option, he could use it in scenario 2, but not in scenario 3 (but he could use the contract in scenario 3 if he had a European Call Option).
+In that case, it is called a **discrete barrier up-and-out call option** (or simply a Barrier Call Option). In our discrete-time model, we check the price at $n$ equally spaced time points $t_i = i/n$ ($i = 1, 2, \dots, n$). The discounted payoff is then:
+
+$$A_{n, C} = \begin{cases} e^{-r}(S(1) - K)_+, & \text{if } S(i/n) < C \text{ for all } i = 1, 2, \dots, n, \\ 0, & \text{otherwise,} \end{cases}$$
+
+and the option price we want to estimate is:
+
+$$I_{n, C} = \mathbb{E}[A_{n, C}]$$
+
+Notice that setting $C = \infty$ recovers the European Call Option as a special case.
+
+The figure below illustrates three possible cocoa price paths over one year (using $C = 140$ as an example; in the later simulation experiments we test different values of $C$). If Reginald had bought a Barrier Call Option, he could use it in scenario 2, but not in scenario 3 because the price crossed the barrier mid-year (whereas he could still use the contract in scenario 3 if he had a European Call Option).
 
 ![Cocoa price scenarios](figures/cocoa_price_scenarios.png)
+
+# Cocoa Price Model
+
+To simulate future cocoa prices $S(t)$ over the year ($0 \le t \le 1$), we model the price as a **Geometric Brownian Motion** $\text{GBM}(r, \sigma)$:
+
+$$S(t) = S(0)\exp\left(\left(r - \frac{\sigma^2}{2}\right)t + \sigma B(t)\right), \qquad 0 \le t \le 1$$
+
+where $B(t)$ is a standard Brownian motion evaluated at the discrete time points $t_i = i/n$ ($i = 1, \dots, n$). Throughout this report, we fix the baseline parameters:
+
+- initial cocoa price $S(0) = 100$,
+- strike price $K = 100$,
+- risk-free interest rate $r = 0.05$,
+- volatility squared $\sigma^2 = 0.125$ (so the drift is $\mu^* = r - \sigma^2/2 = -0.0125$).
 
 # Estimators
 
