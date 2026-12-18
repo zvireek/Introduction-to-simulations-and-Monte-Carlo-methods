@@ -1,20 +1,24 @@
 import numpy as np
 from tqdm import tqdm
 from src.config import BASELINE, BARRIER
-from src.utils import stock, brownian_path, discounted_payoff
+from src.utils import stock, brownian_paths_batch, discounted_payoffs_batch
 
-def crude_estimator(params, barrier, rng):
-    dsc_payoffs = np.zeros(params["sample_size"])
+
+def crude_estimator(params, barrier, rng, chunk_size=100_000):
+    # AI-assisted: chunked NumPy vectorization of path simulation and payoff evaluation
+    sample_size = params["sample_size"]
+    dsc_payoffs = np.empty(sample_size, dtype=float)
     ts = np.arange(1, params["n"] + 1) / params["n"]
 
-    for j in tqdm(range(params["sample_size"])):
-        b_path = brownian_path(params["n"], rng)
-        stock_path = stock(params, b_path, ts)
-        dsc_payoffs[j] = discounted_payoff(stock_path, params, barrier)
+    for start in tqdm(range(0, sample_size, chunk_size), desc="Crude MC"):
+        end = min(start + chunk_size, sample_size)
+        b_paths = brownian_paths_batch(end - start, params["n"], rng)
+        stock_paths = stock(params, b_paths, ts)
+        dsc_payoffs[start:end] = discounted_payoffs_batch(stock_paths, params, barrier)
 
     # AI-assisted: estimator variance and 95% confidence interval
     estimator = np.mean(dsc_payoffs)
-    estimator_variance = np.var(dsc_payoffs, ddof=1) / params["sample_size"]
+    estimator_variance = np.var(dsc_payoffs, ddof=1) / sample_size
     half_width = 1.96 * np.sqrt(estimator_variance)
     ci_95 = (estimator - half_width, estimator + half_width)
 

@@ -1,9 +1,10 @@
 from src.config import BASELINE, BARRIER
-from src.utils import brownian_path_stratified, stock, discounted_payoff
+from src.utils import brownian_paths_stratified_batch, stock, discounted_payoffs_batch
 import numpy as np
 from tqdm import tqdm
 
-def _evaluate_strata(params, barrier, samples_per_stratum, rng):
+
+def _evaluate_strata(params, barrier, samples_per_stratum, rng, chunk_size=100_000):
     m = len(samples_per_stratum)
 
     stratum_means = np.zeros(m)
@@ -11,12 +12,15 @@ def _evaluate_strata(params, barrier, samples_per_stratum, rng):
 
     ts = np.arange(1, params["n"] + 1) / params["n"]
 
+    # AI-assisted: chunked NumPy vectorization per stratum (including vectorized chi2.ppf)
     for i, n_i in tqdm(enumerate(samples_per_stratum), total=m, desc="Evaluating strata"):
-        dsc_payoffs = np.zeros(n_i)
-        for j in range(n_i):
-            b_path = brownian_path_stratified(params["n"], m, i, rng)
-            stock_path = stock(params, b_path, ts)
-            dsc_payoffs[j] = discounted_payoff(stock_path, params, barrier)
+        n_i = int(n_i)
+        dsc_payoffs = np.empty(n_i, dtype=float)
+        for start in range(0, n_i, chunk_size):
+            end = min(start + chunk_size, n_i)
+            b_paths = brownian_paths_stratified_batch(end - start, params["n"], m, i, rng)
+            stock_paths = stock(params, b_paths, ts)
+            dsc_payoffs[start:end] = discounted_payoffs_batch(stock_paths, params, barrier)
 
         stratum_means[i] = np.mean(dsc_payoffs)
         stratum_variances[i] = np.var(dsc_payoffs, ddof=1)

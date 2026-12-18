@@ -1,19 +1,22 @@
 import numpy as np
 from tqdm import tqdm
 from src.config import BASELINE, BARRIER
-from src.utils import stock, discounted_payoff
+from src.utils import stock, discounted_payoffs_batch
 
 # This file was implemented by AI based on other estimators implemented by me.
 
-def _simulate_cv_pairs(params, barrier, size, rng):
+def _simulate_cv_pairs(params, barrier, size, rng, chunk_size=100_000):
     """Draw `size` independent pairs (X = B(1), Y = discounted payoff) for n = 1."""
     ts = np.array([1.0])
-    xs = rng.standard_normal(size)
-    ys = np.zeros(size)
+    xs = np.empty(size, dtype=float)
+    ys = np.empty(size, dtype=float)
 
-    for j in tqdm(range(size)):
-        stock_path = stock(params, np.array([xs[j]]), ts)
-        ys[j] = discounted_payoff(stock_path, params, barrier)
+    for start in tqdm(range(0, size, chunk_size), desc="Control Variate MC"):
+        end = min(start + chunk_size, size)
+        x_batch = rng.standard_normal(end - start)
+        stock_paths = stock(params, x_batch[:, None], ts)
+        xs[start:end] = x_batch
+        ys[start:end] = discounted_payoffs_batch(stock_paths, params, barrier)
 
     return xs, ys
 

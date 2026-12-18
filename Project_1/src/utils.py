@@ -1,3 +1,4 @@
+import numpy as np
 from numpy import sqrt, zeros, exp, sum, cumsum
 from scipy.stats import chi2
 
@@ -47,3 +48,29 @@ def brownian_path_antithetic(rng):
     """
     Z1 = rng.standard_normal()
     return (Z1, -Z1)
+
+
+# --- AI-assisted: vectorized batch helpers for large sample sizes ---
+
+def discounted_payoffs_batch(stock_paths, params, barrier):
+    """Vectorized discounted barrier call payoffs for `stock_paths` of shape (batch_size, n)."""
+    survived = np.all(stock_paths < barrier, axis=1)
+    payoffs = np.exp(-params["r"]) * np.maximum(stock_paths[:, -1] - params["K"], 0.0)
+    return np.where(survived, payoffs, 0.0)
+
+
+def brownian_paths_batch(n_paths, n_time_steps, rng):
+    """Vectorized Brownian motion paths of shape (n_paths, n_time_steps)."""
+    zs = rng.standard_normal((n_paths, n_time_steps))
+    return np.cumsum(zs, axis=1) / np.sqrt(n_time_steps)
+
+
+def brownian_paths_stratified_batch(n_paths, n_time_steps, n_strata, i_strata, rng):
+    """Vectorized stratified Brownian motion paths for stratum `i_strata` of shape (n_paths, n_time_steps)."""
+    zs = rng.standard_normal((n_paths, n_time_steps))
+    zs_len = np.sqrt(np.sum(zs**2, axis=1, keepdims=True))
+    xs = zs / zs_len
+    u = rng.uniform(size=n_paths)
+    d_squared = chi2.ppf((i_strata + u) / n_strata, df=n_time_steps)
+    z = np.sqrt(d_squared)[:, None] * xs
+    return np.cumsum(z, axis=1) / np.sqrt(n_time_steps)
