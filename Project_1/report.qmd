@@ -133,15 +133,13 @@ where $B(t)$ is a standard Brownian motion evaluated at the discrete time points
 - risk-free interest rate $r = 0.05$,
 - volatility squared $\sigma^2 = 0.125$ (so the drift is $\mu^* = r - \sigma^2/2 = -0.0125$).
 
-# Estimators
+# Estimators and results
 
-
-
-Here i describe that i will be simulating option prices in 4 ways.
+We'll use 4 different estimators to estimate stock prices. 
 
 ## Crude Monte Carlo
 
-What is is, how it works, results it gets.
+The simplest of them all - Crude Monte Carlo.
 
 ## Stratified Monte Carlo
 

@@ -8,8 +8,8 @@ BASELINE = {
     "K": 100,
 
     # --- Parameters
-    "n": 1,
-    "sample_size": 1000,
+    "n": 20,
+    "sample_size": 10000,
 
     # --- Stratified estimator
     "n_strata": 20
