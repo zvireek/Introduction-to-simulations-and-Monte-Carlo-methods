@@ -350,3 +350,14 @@ We have successfully priced both European and Barrier Call Options and can hand 
 THE END :))
 
 ![Happy end!](figures/transaction.jpeg)
+
+---
+
+### Note on AI Assistance {.unnumbered}
+
+AI tools were used as an assistant during this project and are flagged directly in the source files:
+
+- **Code:** The core estimator designs (`src/crude_MC.py`, `src/stratified_MC.py`, `src/antithetic_MC.py`, `src/utils.py`, `src/config.py`) were written by the author; AI assisted with NumPy chunked vectorization, variance/confidence-interval helpers, `src/control_variate_MC.py`, the report's CSV-to-Markdown table helper, and the orchestration/visualization notebooks (`notebooks/*.ipynb`).
+- **Report & visuals:** AI assisted with grammar/spelling proofreading, formatting formulas and tables, refining the results/sensitivity commentary, and generating the story illustrations.
+
+Big thanks to my chess oponents that i played against while writing this report and waiting for simulation results.
