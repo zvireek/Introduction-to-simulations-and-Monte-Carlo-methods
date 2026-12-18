@@ -33,6 +33,8 @@ Millicent earns money if the cocoa price drops (or rises, but just a little bit)
 
 The banker is a bit old and doesn't remember how to price these contracts, but has us — his young graduate just after mathematical studies — and asks us to price this contract so it is affordable.
 
+![Millicent Mint](figures/millicent.jpeg)
+
 ## Intuition behind the formula
 
 Let's discuss how we could price such a contract. We'll start with the following notation:
@@ -93,7 +95,7 @@ where
 
 $$A = e^{-r}\max\{S(1) - K, 0\}$$
 
-**Summary**
+**summary**
 
 This type of contract is called a Call Option. There are two kinds of Call Options that I'll be covering in this report.
 
@@ -146,7 +148,7 @@ We'll use 4 different estimators to estimate option prices. Unless stated otherw
 | Parameter | Symbol | Baseline Value | Description |
 | :--- | :---: | :---: | :--- |
 | Sample size | $R$ | `10 000` *(draft)* | Number of simulated Monte Carlo paths |
-| Time steps | $n$ | `20` (or `1`) | Number of discrete barrier check points |
+| Time steps | $n$ | `1` and `20` | Number of discrete barrier check points |
 | Barrier levels | $C$ | `120`, `130`, `140`, $\infty$ | European ($C = \infty$) and barrier levels |
 | Number of strata | $m$ | `20` | Strata used in Stratified Monte Carlo |
 | Random seed | `seed` | `420` | Fixed RNG seed for reproducibility |
