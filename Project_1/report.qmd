@@ -24,7 +24,67 @@ Millicent offers Reginald a deal. If the cocoa price drops next year, then the c
 Reginald pays for certainty of price. He pays a little money now to have the right to buy cocoa next year for a fixed price of 100 coins per kg (unless the price drops).
 Millicent earns money if the cocoa price drops (or rises, but just a little bit), because he gets paid for this type of "insurance".
 
-The banker is a bit old and doesn't remember how to price these contracts, but has us — his young graduate just after mathematical studies — and asks us to price this contract so it is affordable. We'll be covering that in the next chapters.
+The banker is a bit old and doesn't remember how to price these contracts, but has us — his young graduate just after mathematical studies — and asks us to price this contract so it is affordable.
+
+## Intuition behind the formula
+
+Let's discuss how we could price such a contract. We'll start with the following notation:
+
+$A$ - payoff price (what client (Reginald) will get from the banker (Millicent) next year)
+
+$S(t)$ - stock (cocoa) price at time $t$
+
+$K$ - strike price, price of the product that we'll buy next year (in this report it is equal to $S(0)$)
+
+### égalité, fraternité
+
+Imagine that somehow we know cocoa price will rise and will be equal to $S(1) = 120$. Than Millicent can say, give me 20 coins now, and I will give it back to you next year. Same thing otherway. If the price will be $S(1) = 80$ Millicent can say, I'll give you 20 coins now, and you give it back to me next year.
+
+Of course such contract doesn't make any sense, but it is the first step to derive the final formula, so let's see the formula for this contract. It looks like this:
+
+$$A_{1} = S(1) - K$$
+
+Note that we cannot know S(1) value at the moment when contract is being agreed on. That's what we'll be simulating, the price of a stock, in one year. Because we don't know the true value of a stock, to properly price the contract we have to use expected value. That is the actual contract price is the expected value of stock price next year minus strike price ($K$). We'll call this $I$. The formula looks like this.
+
+$$I_{1} = \mathbb{E}[A_{1}] = \mathbb{E}[S(1) - K]$$
+
+### wait but inflation
+
+We of course know that money value is not stable. It drops over time. That's what we call inflation. We'll use parameter $r$ to denote inflation rate, and assume it's value is constant over a year and equals $r = 0.05$ (This means of course that the money value drops exponentially like $e^{-r}$). Now we can add this term to the equation. Keep in mind we want to calculate expected value, of function $A$, but I'll use $A$ instead of $I$ for clarity of notation.
+
+$$A_{2} = e^{-r}(S(1) - K)$$
+
+Now the payoff that Reginald gets is corrected by inflation.
+
+### nonsense 
+
+This contract is now even. On average (because we included expected value) no one loses, no one wins. That of course is no good for Reginald, because he wanted to be protected against big rise in price, and now he just pays the difference in price now instead of next year. Also if the price of the cocoa drops, he has to pay the difference to the banker.
+
+What we want is:
+
+- if $S(1) > S(0)$ Reginald gets the money from banker
+
+- if $S(1) < S(0)$ Reginald buys cocoa by market prices, and Millicent earns the money Reginald paid him for the other scenario
+
+The formula for this is.
+
+$$A_{3} = max\{e^{-r}(S(1) - K), 0\}$$
+
+That means if the price rose, Reginald gets this difference, if the price dropped, he gets nothing (and doesn't pay nothing).
+
+### conclusion
+
+Now we can come back to expected value. Because we don't know $S(1)$ we'll be estimating the payoff.
+
+Because of that, the price of such contract is equal to this expected payoff (that means we assume, the bank doesn't want any money for it's service).
+
+Now we finally have that we want to estimate. We'll be estimating
+
+$$I = \mathbb{E}[A]$$
+
+where
+
+$$A = max\{e^{-r}(S(1) - K), 0\}$$.
 
 **Summary**
 
@@ -32,6 +92,8 @@ This type of contract is called a Call Option. There are two kinds of Call Optio
 
 1. European Call Option
 2. Barrier Call Option
+
+![Cocoa price scenarios](figures/cocoa_price_scenarios.png)
 
 # European Call Option
 
@@ -42,6 +104,8 @@ The first type of contract covers the following scenario: a year has passed; Reg
 The second type of contract is as follows. Reginald knows that cocoa prices are usually around 100 coins per kg, so he thinks: "Well, why should I pay for all unlikely scenarios when the cocoa price rises super duper high? Let's tell Millicent that if the cocoa price rises above level C (for example, 140) at any point during the year, I lose my contract."
 
 # Estimators
+
+
 
 Here i describe that i will be simulating option prices in 4 ways.
 
