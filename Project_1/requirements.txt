@@ -1,0 +1,12 @@
+# Core simulation, statistics, and plotting
+numpy>=2.0.0        # tested with 2.5.5
+scipy>=1.14.0       # tested with 1.18.1
+pandas>=2.2.0       # tested with 3.1.2
+matplotlib>=3.9.0   # tested with 3.11.2
+tqdm>=4.66.0        # tested with 4.70.1
+
+# Jupyter notebooks & Quarto Python execution
+jupyter>=1.1.0      # tested with 1.1.1
+ipykernel>=6.29.0   # tested with 7.4.0
+nbconvert>=7.16.0   # tested with 7.17.2
+PyYAML>=6.0.0       # tested with 6.0.4
